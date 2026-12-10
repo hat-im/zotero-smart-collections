@@ -63,4 +63,17 @@ describe("smart collection interface", function () {
     );
     dialog.close();
   });
+
+  it("should offer a new smart collection on the library", async function () {
+    const win = Zotero.getMainWindow() as any;
+    await win.ZoteroPane.collectionsView.selectLibrary(libraryID);
+    await win.ZoteroPane.buildCollectionContextMenu();
+    const menu = win.document.getElementById("zotero-collectionmenu");
+    menu.openPopupAtScreen(0, 0, true);
+    const visible = (id: string) =>
+      menu.querySelector(`[data-l10n-id="${id}"]`)?.hidden === false;
+    await waitFor(() => visible("smartcollections-menu-new"));
+    assert.isFalse(visible("smartcollections-menu-edit"));
+    menu.hidePopup();
+  });
 });
