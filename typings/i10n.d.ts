@@ -3,4 +3,21 @@
 /* eslint-disable */
 // @ts-nocheck
 export type FluentMessageId =
-  | 'smartcollections-editor';
+  | 'smartcollections-editor'
+  | 'smartcollections-error-name'
+  | 'smartcollections-error-self'
+  | 'smartcollections-error-unfiled'
+  | 'smartcollections-limit'
+  | 'smartcollections-limit-by'
+  | 'smartcollections-menu-edit'
+  | 'smartcollections-menu-new'
+  | 'smartcollections-menu-stop'
+  | 'smartcollections-name'
+  | 'smartcollections-order-added-newest'
+  | 'smartcollections-order-added-oldest'
+  | 'smartcollections-order-creator'
+  | 'smartcollections-order-modified-newest'
+  | 'smartcollections-order-published-newest'
+  | 'smartcollections-order-published-oldest'
+  | 'smartcollections-order-random'
+  | 'smartcollections-order-title';

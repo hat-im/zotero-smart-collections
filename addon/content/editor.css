@@ -1,0 +1,12 @@
+#name {
+  flex: 1;
+}
+
+#rules > zoterosearch {
+  height: 320px;
+  max-height: none;
+}
+
+#limit-count {
+  width: 6em;
+}

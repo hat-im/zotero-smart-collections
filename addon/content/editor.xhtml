@@ -1,0 +1,81 @@
+<?xml version="1.0"?>
+<?xml-stylesheet href="chrome://global/skin/" type="text/css"?>
+<?xml-stylesheet href="chrome://zotero/skin/zotero.css" type="text/css"?>
+<?xml-stylesheet href="chrome://zotero/skin/overlay.css" type="text/css"?>
+<?xml-stylesheet href="chrome://zotero-platform/content/overlay.css" type="text/css"?>
+<?xml-stylesheet href="chrome://zotero-platform/content/zotero.css" type="text/css"?>
+<?xml-stylesheet href="chrome://__addonRef__/content/editor.css" type="text/css"?>
+<window
+  xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
+  xmlns:html="http://www.w3.org/1999/xhtml"
+  id="smartcollections-editor"
+  class="zotero-dialog"
+  data-l10n-id="smartcollections-editor"
+  width="720"
+  height="480"
+  persist="width height"
+  onload="window.arguments[0].wrappedJSObject.onLoad(window)"
+>
+  <script>
+    Services.scriptloader.loadSubScript(
+      "chrome://zotero/content/include.js",
+      this,
+    );
+    Services.scriptloader.loadSubScript(
+      "chrome://zotero/content/customElements.js",
+      this,
+    );
+  </script>
+  <linkset>
+    <html:link rel="localization" href="branding/brand.ftl" />
+    <html:link rel="localization" href="zotero.ftl" />
+    <html:link rel="localization" href="__addonRef__-mainWindow.ftl" />
+  </linkset>
+  <dialog buttons="cancel,accept">
+    <hbox align="center">
+      <label control="name" data-l10n-id="smartcollections-name" />
+      <html:input id="name" type="text" />
+    </hbox>
+    <vbox id="rules" flex="1">
+      <zoterosearch />
+    </vbox>
+    <hbox align="center">
+      <checkbox id="limit-enabled" data-l10n-id="smartcollections-limit" />
+      <html:input id="limit-count" type="number" min="1" />
+      <label data-l10n-id="smartcollections-limit-by" />
+      <menulist id="limit-order" native="true">
+        <menupopup>
+          <menuitem
+            value="addedNewest"
+            data-l10n-id="smartcollections-order-added-newest"
+          />
+          <menuitem
+            value="addedOldest"
+            data-l10n-id="smartcollections-order-added-oldest"
+          />
+          <menuitem
+            value="modifiedNewest"
+            data-l10n-id="smartcollections-order-modified-newest"
+          />
+          <menuitem
+            value="publishedNewest"
+            data-l10n-id="smartcollections-order-published-newest"
+          />
+          <menuitem
+            value="publishedOldest"
+            data-l10n-id="smartcollections-order-published-oldest"
+          />
+          <menuitem value="title" data-l10n-id="smartcollections-order-title" />
+          <menuitem
+            value="creator"
+            data-l10n-id="smartcollections-order-creator"
+          />
+          <menuitem
+            value="random"
+            data-l10n-id="smartcollections-order-random"
+          />
+        </menupopup>
+      </menulist>
+    </hbox>
+  </dialog>
+</window>

@@ -1,5 +1,6 @@
 import { config } from "../package.json";
 import { findDefinition, saveDefinition } from "./modules/definitions";
+import { openEditor } from "./modules/editor";
 import { refreshNow, startRefresher, stopRefresher } from "./modules/refresher";
 
 export { createPlugin };
@@ -33,6 +34,6 @@ function createPlugin() {
     onMainWindowLoad,
     onMainWindowUnload,
   };
-  const api = { findDefinition, saveDefinition, refreshNow };
+  const api = { findDefinition, saveDefinition, openEditor, refreshNow };
   return { data, hooks, api };
 }
