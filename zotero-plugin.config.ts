@@ -1,3 +1,4 @@
+import { resolve } from "node:path";
 import { defineConfig } from "zotero-plugin-scaffold";
 import pkg from "./package.json";
 
@@ -29,9 +30,6 @@ export default defineConfig({
     esbuildOptions: [
       {
         entryPoints: ["src/index.ts"],
-        define: {
-          __env__: `"${process.env.NODE_ENV}"`,
-        },
         bundle: true,
         target: "firefox115",
         outfile: `.scaffold/build/addon/content/scripts/${pkg.config.addonRef}.js`,
@@ -39,7 +37,15 @@ export default defineConfig({
     ],
   },
 
+  server: {
+    startArgs: ["-no-remote"],
+  },
+
   test: {
+    prefs: {
+      "extensions.zotero.useDataDir": true,
+      "extensions.zotero.dataDir": resolve(".scaffold/test/data"),
+    },
     waitForPlugin: `() => Zotero.${pkg.config.addonInstance}.data.initialized`,
   },
 
