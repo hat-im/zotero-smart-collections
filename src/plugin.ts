@@ -1,4 +1,6 @@
 import { config } from "../package.json";
+import { findDefinition, saveDefinition } from "./modules/definitions";
+import { refreshNow, startRefresher, stopRefresher } from "./modules/refresher";
 
 export { createPlugin };
 
@@ -11,6 +13,7 @@ function createPlugin() {
       Zotero.unlockPromise,
       Zotero.uiReadyPromise,
     ]);
+    startRefresher();
     data.initialized = true;
   }
 
@@ -19,6 +22,7 @@ function createPlugin() {
   function onMainWindowUnload() {}
 
   function onShutdown() {
+    stopRefresher();
     // @ts-expect-error - Plugin instance is not typed
     delete Zotero[config.addonInstance];
   }
@@ -29,6 +33,6 @@ function createPlugin() {
     onMainWindowLoad,
     onMainWindowUnload,
   };
-
-  return { data, hooks };
+  const api = { findDefinition, saveDefinition, refreshNow };
+  return { data, hooks, api };
 }
